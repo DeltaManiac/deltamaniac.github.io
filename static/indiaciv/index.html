@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>indiaciv</title>
+  <meta name="description" content="Real India drawn as a hex strategy-game map: terrain, rivers, states and data lenses, built entirely from public data.">
+  <meta name="theme-color" content="#141a2b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3l25 14.5v29L32 61 7 46.5v-29z' fill='%23141a2b' stroke='%23d9a441' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23e0703a'/%3E%3C/svg%3E">
+  <!-- Social cards need absolute URLs; the site is published at https://aeris.fyi/indiaciv/ -->
+  <link rel="canonical" href="https://aeris.fyi/indiaciv/">
+  <meta property="og:url" content="https://aeris.fyi/indiaciv/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="indiaciv">
+  <meta property="og:title" content="India as a strategy-game map">
+  <meta property="og:description" content="Real India drawn as a hex 4X map: terrain, rivers, cities with yields, resources and data lenses, all from public data.">
+  <meta property="og:image" content="https://aeris.fyi/indiaciv/og-image.jpg">
+  <meta name="twitter:image" content="https://aeris.fyi/indiaciv/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+  <script type="module" crossorigin src="./assets/main-BLJpmPmK.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-BioHPMu-.js">
+  <link rel="modulepreload" crossorigin href="./assets/CanvasPool-CDzImGkv.js">
+  <link rel="modulepreload" crossorigin href="./assets/canvasUtils-B_yP4vfv.js">
+  <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-D5-LiJZy.js">
+  <link rel="modulepreload" crossorigin href="./assets/BatchableSprite-EAvUtzHg.js">
+  <link rel="modulepreload" crossorigin href="./assets/localUniformBit-te8corPP.js">
+  <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-DUBUVfFB.js">
+  <link rel="modulepreload" crossorigin href="./assets/Graphics-DPfy1dAg.js">
+  <link rel="stylesheet" crossorigin href="./assets/icons-DU3MTSoG.css">
+</head>
+<body>
+  <div id="stage">
+    <canvas id="map" aria-label="Hex map of India"></canvas>
+  </div>
+  <div id="banners"></div>
+  <svg id="frame" aria-hidden="true"></svg>
+  <header id="topbar">
+    <div class="brand"><span class="emblem" aria-hidden="true"></span><span>Bhārat</span><small>indiaciv</small></div>
+    <div id="readout" class="readout"></div>
+    <div class="tb-links"><button id="btn-help" class="tb-btn" aria-label="Help">?</button><a class="tb-btn" href="about.html">About</a></div>
+  </header>
+  <div id="tooltip" class="tooltip" hidden></div>
+  <aside id="detail" class="detail panel" hidden aria-label="Hex details"></aside>
+  <div id="help" class="help panel" hidden role="dialog" aria-label="Keyboard and mouse help">
+    <h2>Getting around</h2>
+    <dl>
+      <dt>Drag / one finger</dt><dd>pan</dd>
+      <dt>Wheel / pinch / + −</dt><dd>zoom</dd>
+      <dt>Arrows / WASD</dt><dd>pan</dd>
+      <dt>0</dt><dd>show all of India</dd>
+      <dt>1 – 7</dt><dd>Terrain, Food, Production, Gold, Science, Culture, Population</dd>
+      <dt>R</dt><dd>show / hide resources</dd>
+      <dt>Click / tap a hex</dt><dd>pin its details and data sources</dd>
+      <dt>Esc</dt><dd>close panels</dd>
+    </dl>
+    <p>Every number on the map comes from public data. See <a href="about.html">how this map is made</a>.</p>
+  </div>
+  <div id="legend" class="legend panel" hidden></div>
+  <nav id="lensbar" class="lensbar panel" aria-label="Map lenses"></nav>
+  <div id="zoomctl" class="zoomctl panel">
+    <button data-z="in" aria-label="Zoom in">+</button>
+    <button data-z="out" aria-label="Zoom out">−</button>
+    <button data-z="home" aria-label="Show all of India">⌂</button>
+  </div>
+  <div id="loading"><div class="spinner"></div><p>Surveying the subcontinent…</p></div>
+</body>
+</html>

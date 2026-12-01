@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scrollable">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About indiaciv</title>
+  <meta name="description" content="How indiaciv turns public data into a hex strategy-game map of India: method, yields, terrain rules and every data source with its licence.">
+  <meta name="theme-color" content="#141a2b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+  <script type="module" crossorigin src="./assets/about-Cv27lijb.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-BioHPMu-.js">
+  <link rel="stylesheet" crossorigin href="./assets/icons-DU3MTSoG.css">
+  <link rel="stylesheet" crossorigin href="./assets/about-TUhgKh3E.css">
+</head>
+<body class="about">
+  <svg id="frame" aria-hidden="true"></svg>
+  <main class="about-page">
+    <nav class="about-nav"><a href="./">← Back to the map</a></nav>
+    <h1>indiaciv</h1>
+    <p class="lede">Real India drawn as a 4X strategy-game map. Every hex, city, yield and resource is computed from public data by an
+      offline pipeline and shipped as a small static bundle. There is no backend and no game data: the textures, icons and frame are
+      drawn procedurally in your browser.</p>
+    <p class="note">This is a picture of public data, not an official map or statistics product. India's boundary follows the Survey
+      of India outline (via DataMeet). Numbers are allocated from district and state tables onto 20&nbsp;km hexes, so a single hex's
+      value is an estimate. Check the original sources before relying on any figure.</p>
+    <section id="method"><h2>How it is made</h2><div id="method-body"></div></section>
+    <section id="yields"><h2>Yields</h2><div id="yields-body"></div></section>
+    <section id="terrain"><h2>Terrain rules</h2><p>Rules are applied in order; the first one that matches decides the hex.</p><table id="terrain-body"></table></section>
+    <section id="lenses"><h2>Lenses</h2><table id="lenses-body"></table></section>
+    <section id="sources"><h2>Data sources and licences</h2><p>Exact URLs, sha256 hashes and fetch dates are recorded in
+      <code>data/manifest.yaml</code> in the source repository.</p><table id="sources-body"></table></section>
+    <section id="credits"><h2>Credits</h2>
+      <p>Inspired by Andrej Karpathy's <a href="https://karpathy.ai/usaciv/">usaciv</a>. All code and art here are original; no assets,
+        icons, fonts or UI art from any Civilization game are used. Fonts: Cormorant SC and Alegreya Sans (SIL Open Font License),
+        served by Google Fonts. Rendering: PixiJS. Map data © OpenStreetMap contributors (ODbL).</p>
+      <p>Religion, caste and language layers are deliberately left out.</p>
+    </section>
+  </main>
+</body>
+</html>

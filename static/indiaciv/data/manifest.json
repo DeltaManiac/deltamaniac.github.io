@@ -1,0 +1,687 @@
+{
+ "name": "indiaciv",
+ "version": 1,
+ "built": "2026-12-01T17:01:49+00:00",
+ "crs": "EPSG:7755",
+ "grid": {
+  "x0": 2767281.1459477465,
+  "y0": 5503428.071379935,
+  "cols": 173,
+  "rows": 171,
+  "hexRadius": 11547.005383792515,
+  "hexAcross": 20000.0,
+  "layout": "flat-top, odd-q offset (odd columns shifted south), row-major, rows increase southward",
+  "localCoords": "u = (x - x0) / R, v = (y0 - y) / R"
+ },
+ "layers": {
+  "terrain": {
+   "file": "terrain.82a6e330a9.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 11,
+   "source": "derived (see terrain rules)",
+   "license": "derived",
+   "classes": [
+    "ocean",
+    "coast",
+    "lake",
+    "plains",
+    "grassland",
+    "desert",
+    "forest",
+    "jungle",
+    "marsh",
+    "hills",
+    "mountains",
+    "snow"
+   ],
+   "rules": [
+    [
+     "snow",
+     "snow/ice cover >= 30% or mean elevation >= 5300 m"
+    ],
+    [
+     "mountains",
+     "elevation std-dev >= 300 m, or mean >= 3000 m with std-dev >= 150 m"
+    ],
+    [
+     "hills",
+     "elevation std-dev >= 110 m, or mean elevation >= 1200 m"
+    ],
+    [
+     "marsh",
+     "herbaceous wetland + mangrove >= 30% of land"
+    ],
+    [
+     "desert",
+     "bare + half of shrubland >= 40% of land, or rainfall < 350 mm with tree cover < 10%"
+    ],
+    [
+     "jungle",
+     "tree cover >= 60%, rainfall >= 1800 mm and mean temperature >= 18 C (wet tropical forest)"
+    ],
+    [
+     "forest",
+     "tree cover >= 40% of land"
+    ],
+    [
+     "grassland",
+     "rainfall >= 1000 mm and crops+grass+trees >= 50% of land (well-watered, green)"
+    ],
+    [
+     "plains",
+     "everything else on land"
+    ],
+    [
+     "lake",
+     "inland hex, open water >= 60%, not touching the sea"
+    ],
+    [
+     "coast",
+     "sea hex adjacent to land"
+    ],
+    [
+     "ocean",
+     "other sea hexes"
+    ]
+   ]
+  },
+  "features": {
+   "file": "features.1aa2bac884.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 24,
+   "source": "ESA WorldCover 2021 v200",
+   "license": "CC BY 4.0, (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+   "encoding": {
+    "woods": 1,
+    "wetland": 2,
+    "crops": 4,
+    "urban": 8,
+    "high": 16
+   }
+  },
+  "rivers": {
+   "file": "rivers.12d215f2b7.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 62,
+   "source": "HydroRIVERS v1.0",
+   "license": "HydroSHEDS licence (free for non-commercial and commercial use with attribution)",
+   "encoding": "bit d set = river on edge d (0 NE, 1 N, 2 NW, 3 SW, 4 S, 5 SE)"
+  },
+  "riverw": {
+   "file": "riverw.d9010b6050.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 63,
+   "source": "HydroRIVERS v1.0",
+   "license": "HydroSHEDS licence (free for non-commercial and commercial use with attribution)",
+   "encoding": "2-bit width class for owned edges: NE | N<<2 | NW<<4 (0 small .. 3 great river)"
+  },
+  "state": {
+   "file": "state.f35439ac02.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 36,
+   "source": "DataMeet / Survey of India (Census 2011 districts)",
+   "license": "CC BY 4.0 (repo default); india-soi.geojson CC-BY-SA 2.5 / ODbL; districts CC BY 2.5 IN"
+  },
+  "district": {
+   "file": "district.4c7cc8dd05.u16",
+   "dtype": "u16",
+   "min": 0,
+   "max": 642,
+   "source": "DataMeet / Survey of India (Census 2011 districts)",
+   "license": "CC BY 4.0 (repo default); india-soi.geojson CC-BY-SA 2.5 / ODbL; districts CC BY 2.5 IN"
+  },
+  "rail": {
+   "file": "rail.4f0eab1c79.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 63,
+   "source": "OpenStreetMap railways",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "encoding": "bit d set = link from this hex centre to the neighbour across edge d"
+  },
+  "road": {
+   "file": "road.387f74b997.u8",
+   "dtype": "u8",
+   "min": 0,
+   "max": 63,
+   "source": "OpenStreetMap motorways + trunk roads (national highways)",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "encoding": "bit d set = link from this hex centre to the neighbour across edge d"
+  }
+ },
+ "lenses": [
+  {
+   "id": "density",
+   "name": "Population density",
+   "short": "Population",
+   "file": "lens-density.070ea57b1f.u8",
+   "zero": null,
+   "key": "ghs_pop",
+   "dtype": "u8",
+   "units": "people per km2",
+   "min": 20,
+   "max": 20000,
+   "log": true,
+   "ramp": "people",
+   "fmt": "int",
+   "source": "GHS-POP R2023A (JRC)",
+   "asof": "2025 (GHSL epoch)",
+   "license": "CC BY 4.0, (c) European Union, JRC (Global Human Settlement Layer)",
+   "note": "GHS-POP summed over the hex, divided by hex area (346 km2)"
+  },
+  {
+   "id": "food",
+   "name": "Food",
+   "short": "Food",
+   "file": "lens-food.8d1c56510d.u8",
+   "zero": "none",
+   "key": "crops_upag",
+   "dtype": "u8",
+   "units": "t per year (cereals, pulses, oilseeds)",
+   "min": 200.0,
+   "max": 500000.0,
+   "log": true,
+   "ramp": "food",
+   "fmt": "int",
+   "source": "DES via UPAg (India Data Portal), on WorldCover cropland",
+   "asof": "2023-24",
+   "license": "Open Data Commons Attribution License (India Data Portal); source DES, MoA&FW",
+   "note": "District crop production allocated over the district's cropland"
+  },
+  {
+   "id": "production",
+   "name": "Production",
+   "short": "Production",
+   "file": "lens-production.2de0ae6ec3.u8",
+   "zero": "none",
+   "key": "rbi_hbie",
+   "dtype": "u8",
+   "units": "Rs crore per year (industry value added)",
+   "min": 2.0,
+   "max": 20000.0,
+   "log": true,
+   "ramp": "production",
+   "fmt": "int",
+   "source": "RBI Handbook / NSO, industry NSVA, on VIIRS night lights",
+   "asof": "2023-24",
+   "license": "RBI publication; source NSO (MoSPI). Reproduced with attribution.",
+   "note": "State industry NSVA allocated in proportion to night-light radiance"
+  },
+  {
+   "id": "gold",
+   "name": "Gold",
+   "short": "Gold",
+   "file": "lens-gold.57715ba3d0.u8",
+   "zero": "none",
+   "key": "rbi_hbie",
+   "dtype": "u8",
+   "units": "Rs crore per year (services value added)",
+   "min": 5.0,
+   "max": 50000.0,
+   "log": true,
+   "ramp": "gold",
+   "fmt": "int",
+   "source": "RBI Handbook / NSO, services NSVA, on night lights x population",
+   "asof": "2023-24",
+   "license": "RBI publication; source NSO (MoSPI). Reproduced with attribution.",
+   "note": "State services NSVA allocated in proportion to sqrt(night lights x population)"
+  },
+  {
+   "id": "science",
+   "name": "Science",
+   "short": "Science",
+   "file": "lens-science.3a77f8475a.u8",
+   "zero": "none",
+   "key": "osm_extract",
+   "dtype": "u8",
+   "units": "points (university 10, research institute 4, college 1)",
+   "min": 1.0,
+   "max": 500.0,
+   "log": true,
+   "ramp": "science",
+   "fmt": "int",
+   "source": "OpenStreetMap (universities, research institutes, colleges)",
+   "asof": "2026",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "note": "OSM institutions in the hex, weighted"
+  },
+  {
+   "id": "culture",
+   "name": "Culture",
+   "short": "Culture",
+   "file": "lens-culture.145126a3af.u8",
+   "zero": "none",
+   "key": "heritage_wikidata",
+   "dtype": "u8",
+   "units": "points (World Heritage Site 25, museum 3, theatre 2, historic site 1)",
+   "min": 1.0,
+   "max": 200.0,
+   "log": true,
+   "ramp": "culture",
+   "fmt": "int",
+   "source": "UNESCO WHS (Wikidata) + OpenStreetMap heritage, museums, theatres",
+   "asof": "2026",
+   "license": "CC0 (Wikidata)",
+   "note": "Heritage and cultural venues in the hex, weighted; no places of worship"
+  },
+  {
+   "id": "lights",
+   "name": "Night lights",
+   "short": "Night lights",
+   "file": "lens-lights.770aa29939.u8",
+   "zero": "none",
+   "key": "viirs_vnl",
+   "dtype": "u8",
+   "units": "nW/cm2/sr (radiance summed over the hex)",
+   "min": 1.0,
+   "max": 5000.0,
+   "log": true,
+   "ramp": "lights",
+   "fmt": "int",
+   "source": "VIIRS VNL V2 2024 (EOG), via Zenodo COG",
+   "asof": "2024",
+   "license": "CC BY 4.0 (Zenodo record); VNL by Earth Observation Group, Payne Institute, Colorado School of Mines",
+   "note": "VIIRS annual VNL 2024 radiance, the weight used for Production and Gold"
+  },
+  {
+   "id": "rain",
+   "name": "Rainfall",
+   "short": "Rainfall",
+   "file": "lens-rain.5897e75512.u8",
+   "zero": null,
+   "key": "imd_gridded",
+   "dtype": "u8",
+   "units": "mm per year",
+   "min": 100,
+   "max": 6000,
+   "log": true,
+   "ramp": "rain",
+   "fmt": "int",
+   "source": "IMD gridded rainfall 0.25 deg / temperature 1 deg",
+   "asof": "1995-2024 normal",
+   "license": "IMD data, free for research/non-commercial use with attribution (Pai et al. 2014; Srivastava et al. 2009)",
+   "note": "Mean annual rainfall, 1995-2024"
+  },
+  {
+   "id": "monsoon",
+   "name": "Monsoon share",
+   "short": "Monsoon",
+   "file": "lens-monsoon.bea8131db1.u8",
+   "zero": null,
+   "key": "imd_gridded",
+   "dtype": "u8",
+   "units": "% of annual rain in Jun-Sep",
+   "min": 20,
+   "max": 100,
+   "log": false,
+   "ramp": "monsoon",
+   "fmt": "pct",
+   "source": "IMD gridded rainfall 0.25 deg / temperature 1 deg",
+   "asof": "1995-2024 normal",
+   "license": "IMD data, free for research/non-commercial use with attribution (Pai et al. 2014; Srivastava et al. 2009)",
+   "note": "June-September share of annual rainfall"
+  },
+  {
+   "id": "temp",
+   "name": "Temperature",
+   "short": "Temperature",
+   "file": "lens-temp.191776f20c.u8",
+   "zero": null,
+   "key": "imd_gridded",
+   "dtype": "u8",
+   "units": "deg C (annual mean)",
+   "min": -15,
+   "max": 30,
+   "log": false,
+   "ramp": "temp",
+   "fmt": "dec",
+   "source": "IMD gridded rainfall 0.25 deg / temperature 1 deg",
+   "asof": "1995-2024 normal",
+   "license": "IMD data, free for research/non-commercial use with attribution (Pai et al. 2014; Srivastava et al. 2009)",
+   "note": "Mean of daily max and min, lapse-rate corrected to hex elevation"
+  },
+  {
+   "id": "elevation",
+   "name": "Elevation",
+   "short": "Elevation",
+   "file": "lens-elevation.88d36a9d6f.u8",
+   "zero": null,
+   "key": "copernicus_dem",
+   "dtype": "u8",
+   "units": "m",
+   "min": 1,
+   "max": 6000,
+   "log": true,
+   "ramp": "elevation",
+   "fmt": "int",
+   "source": "Copernicus DEM GLO-90",
+   "asof": "2021 (GLO-90 release)",
+   "license": "Copernicus DEM licence: free use with attribution 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus 2014-2018 provided under COPERNICUS by the European Union and ESA'",
+   "note": "Mean of Copernicus GLO-90 within the hex"
+  },
+  {
+   "id": "relief",
+   "name": "Ruggedness",
+   "short": "Ruggedness",
+   "file": "lens-relief.d2767ccc2a.u8",
+   "zero": null,
+   "key": "copernicus_dem",
+   "dtype": "u8",
+   "units": "m (std-dev of elevation)",
+   "min": 1,
+   "max": 1200,
+   "log": true,
+   "ramp": "relief",
+   "fmt": "int",
+   "source": "Copernicus DEM GLO-90",
+   "asof": "2021 (GLO-90 release)",
+   "license": "Copernicus DEM licence: free use with attribution 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus 2014-2018 provided under COPERNICUS by the European Union and ESA'",
+   "note": "Standard deviation of elevation within the hex"
+  },
+  {
+   "id": "trees",
+   "name": "Tree cover",
+   "short": "Tree cover",
+   "file": "lens-trees.1e94c5b1dc.u8",
+   "zero": null,
+   "key": "esa_worldcover",
+   "dtype": "u8",
+   "units": "% of land",
+   "min": 0,
+   "max": 100,
+   "log": false,
+   "ramp": "forest",
+   "fmt": "pct",
+   "source": "ESA WorldCover 2021 v200",
+   "asof": "2021",
+   "license": "CC BY 4.0, (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+   "note": "WorldCover class 10"
+  },
+  {
+   "id": "cropland",
+   "name": "Cropland",
+   "short": "Cropland",
+   "file": "lens-cropland.37c1ff52f5.u8",
+   "zero": null,
+   "key": "esa_worldcover",
+   "dtype": "u8",
+   "units": "% of land",
+   "min": 0,
+   "max": 100,
+   "log": false,
+   "ramp": "crops",
+   "fmt": "pct",
+   "source": "ESA WorldCover 2021 v200",
+   "asof": "2021",
+   "license": "CC BY 4.0, (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+   "note": "WorldCover class 40"
+  },
+  {
+   "id": "builtup",
+   "name": "Built-up",
+   "short": "Built-up",
+   "file": "lens-builtup.81fa9771a2.u8",
+   "zero": null,
+   "key": "esa_worldcover",
+   "dtype": "u8",
+   "units": "% of land",
+   "min": 0.1,
+   "max": 100,
+   "log": true,
+   "ramp": "urban",
+   "fmt": "pct",
+   "source": "ESA WorldCover 2021 v200",
+   "asof": "2021",
+   "license": "CC BY 4.0, (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+   "note": "WorldCover class 50"
+  }
+ ],
+ "admin": "admin.ac4f69e22a.json",
+ "districtsTopo": "districts.5e54de526d.topo.json",
+ "sources": {
+  "coffee_board": {
+   "title": "Coffee Board of India, coffee statistics: production by state and district/zone (final estimate)",
+   "license": "Government of India publication (Coffee Board), used with attribution",
+   "homepage": "https://coffeeboard.gov.in/",
+   "fetched": "2026-12-01"
+  },
+  "copernicus_dem": {
+   "title": "Copernicus DEM GLO-90 (ESA / Airbus), AWS open data",
+   "license": "Copernicus DEM licence: free use with attribution 'produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus 2014-2018 provided under COPERNICUS by the European Union and ESA'",
+   "homepage": "https://registry.opendata.aws/copernicus-dem/",
+   "fetched": "2026-12-01"
+  },
+  "crops_des_apy": {
+   "title": "Crop-wise Area, Production & Yield (DES), district level incl. horticulture and plantation crops, India Data Portal",
+   "license": "Open Data Commons Attribution License (India Data Portal); source DES, MoA&FW",
+   "homepage": "https://indiadataportal.com/",
+   "fetched": "2026-12-01"
+  },
+  "crops_upag": {
+   "title": "Crop-wise Area, Production & Yield (DES via UPAg), district level, India Data Portal",
+   "license": "Open Data Commons Attribution License (India Data Portal); source DES, MoA&FW",
+   "homepage": "https://indiadataportal.com/",
+   "fetched": "2026-12-01"
+  },
+  "datameet_maps": {
+   "title": "DataMeet India maps (Survey of India outline, Census 2011 districts)",
+   "license": "CC BY 4.0 (repo default); india-soi.geojson CC-BY-SA 2.5 / ODbL; districts CC BY 2.5 IN",
+   "homepage": "https://github.com/datameet/maps",
+   "fetched": "2026-12-01"
+  },
+  "esa_worldcover": {
+   "title": "ESA WorldCover 10 m 2021 v200, AWS open data",
+   "license": "CC BY 4.0, (c) ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021)",
+   "homepage": "https://esa-worldcover.org/",
+   "fetched": "2026-12-01"
+  },
+  "geonames": {
+   "title": "GeoNames cities with population > 15,000 (gazetteer for urban-centre names)",
+   "license": "CC BY 4.0, GeoNames",
+   "homepage": "https://www.geonames.org/",
+   "fetched": "2026-12-01"
+  },
+  "ghs_pop": {
+   "title": "GHS-POP R2023A, epoch 2025, 1 km Mollweide (Schiavina et al. 2023)",
+   "license": "CC BY 4.0, (c) European Union, JRC (Global Human Settlement Layer)",
+   "homepage": "https://human-settlement.emergency.copernicus.eu/ghs_pop2023.php",
+   "fetched": "2026-12-01"
+  },
+  "ghs_smod": {
+   "title": "GHS-SMOD R2023A (Degree of Urbanisation settlement model), epoch 2025, 1 km",
+   "license": "CC BY 4.0, (c) European Union, JRC (Global Human Settlement Layer)",
+   "homepage": "https://human-settlement.emergency.copernicus.eu/ghs_smod2023.php",
+   "fetched": "2026-12-01"
+  },
+  "ghs_ucdb": {
+   "title": "GHS Urban Centre Database R2024A, multi-temporal urban centres (GHS-UCDB MTUC)",
+   "license": "CC BY 4.0, (c) European Union, JRC (Global Human Settlement Layer)",
+   "homepage": "https://human-settlement.emergency.copernicus.eu/ghs_ucdb_2024.php",
+   "fetched": "2026-12-01"
+  },
+  "heritage_wikidata": {
+   "title": "UNESCO World Heritage Sites in India (Wikidata query)",
+   "license": "CC0 (Wikidata)",
+   "homepage": "https://www.wikidata.org/",
+   "fetched": "2026-12-01"
+  },
+  "hydrorivers": {
+   "title": "HydroRIVERS v1.0 (Lehner & Grill 2013), Asia",
+   "license": "HydroSHEDS licence (free for non-commercial and commercial use with attribution)",
+   "homepage": "https://www.hydrosheds.org/products/hydrorivers",
+   "fetched": "2026-12-01"
+  },
+  "imd_gridded": {
+   "title": "IMD gridded daily rainfall (0.25 deg) and max/min temperature (1 deg), 1995-2024",
+   "license": "IMD data, free for research/non-commercial use with attribution (Pai et al. 2014; Srivastava et al. 2009)",
+   "homepage": "https://imdpune.gov.in/cmpg/Griddata/",
+   "fetched": "2026-12-01"
+  },
+  "natural_earth": {
+   "title": "Natural Earth 10m land (foreign land mask) and rivers (fallback)",
+   "license": "Public domain",
+   "homepage": "https://www.naturalearthdata.com/",
+   "fetched": "2026-12-01"
+  },
+  "osm_extract": {
+   "title": "OpenStreetMap India extract (osmfr)",
+   "license": "ODbL 1.0, (c) OpenStreetMap contributors",
+   "homepage": "https://www.openstreetmap.org/copyright",
+   "fetched": "2026-12-01"
+  },
+  "rbi_hbie": {
+   "title": "RBI Handbook of Statistics on the Indian Economy 2025-26, Tables 5 and 7 (state NSDP/NSVA)",
+   "license": "RBI publication; source NSO (MoSPI). Reproduced with attribution.",
+   "homepage": "https://rbi.org.in/Scripts/AnnualPublications.aspx?head=Handbook%20of%20Statistics%20on%20Indian%20Economy",
+   "fetched": "2026-12-01"
+  },
+  "spices_board": {
+   "title": "Spices Board India, state and spice-wise area and production 2021-22 to 2025-26",
+   "license": "Government of India publication (Spices Board), used with attribution",
+   "homepage": "https://www.indianspices.com/statistics.html",
+   "fetched": "2026-12-01"
+  },
+  "tea_board": {
+   "title": "Tea Board of India, state/region-wise tea production 2024 (Jan-Dec)",
+   "license": "Government of India publication (Tea Board), used with attribution",
+   "homepage": "https://www.teaboard.gov.in/",
+   "fetched": "2026-12-01"
+  },
+  "viirs_vnl": {
+   "title": "VIIRS annual VNL V2 (Elvidge et al. 2021), 2024, 500 m COG repackaged by T. Hengl (Zenodo 10.5281/zenodo.7750174)",
+   "license": "CC BY 4.0 (Zenodo record); VNL by Earth Observation Group, Payne Institute, Colorado School of Mines",
+   "homepage": "https://eogdata.mines.edu/products/vnl/",
+   "fetched": "2026-12-01"
+  },
+  "wri_gppd": {
+   "title": "WRI Global Power Plant Database v1.3",
+   "license": "CC BY 4.0, World Resources Institute",
+   "homepage": "https://datasets.wri.org/dataset/globalpowerplantdatabase",
+   "fetched": "2026-12-01"
+  }
+ },
+ "population": {
+  "file": "population.73f73284d6.u32",
+  "dtype": "u32",
+  "units": "people",
+  "total": 1458107447,
+  "license": "CC BY 4.0, (c) European Union, JRC (Global Human Settlement Layer)",
+  "source": "GHS-POP R2023A (JRC)",
+  "key": "ghs_pop",
+  "asof": "2025 (GHSL epoch)"
+ },
+ "cities": {
+  "file": "cities.b444866f5c.json",
+  "count": 983,
+  "minPop": 100000,
+  "license": "CC BY 4.0, (c) European Union, JRC (Global Human Settlement Layer)",
+  "source": "GHS-UCDB R2024A (JRC)",
+  "key": "ghs_ucdb",
+  "asof": "2025"
+ },
+ "yields": {
+  "radius": 3,
+  "totals": {
+   "food": 369650560.0,
+   "production": 6769901.5,
+   "gold": 12977436.0,
+   "science": 28840.0,
+   "culture": 12765.0,
+   "lights": 1796332.0
+  },
+  "order": [
+   "food",
+   "production",
+   "gold",
+   "science",
+   "culture"
+  ],
+  "scale": {
+   "food": {
+    "lo": 29346.59423828125,
+    "hi": 3353410.75
+   },
+   "production": {
+    "lo": 645.6815551757812,
+    "hi": 140188.6875
+   },
+   "gold": {
+    "lo": 1608.0515258789062,
+    "hi": 799892.75
+   },
+   "science": {
+    "lo": 1.0,
+    "hi": 2928.0
+   },
+   "culture": {
+    "lo": 1.0,
+    "hi": 775.0
+   }
+  },
+  "meta": {
+   "food": {
+    "name": "Food",
+    "units": "t per year (cereals, pulses, oilseeds)",
+    "how": "District crop production allocated over the district's cropland",
+    "source": "DES via UPAg (India Data Portal), on WorldCover cropland",
+    "key": "crops_upag",
+    "asof": "2023-24"
+   },
+   "production": {
+    "name": "Production",
+    "units": "Rs crore per year (industry value added)",
+    "how": "State industry NSVA allocated in proportion to night-light radiance",
+    "source": "RBI Handbook / NSO, industry NSVA, on VIIRS night lights",
+    "key": "rbi_hbie",
+    "asof": "2023-24"
+   },
+   "gold": {
+    "name": "Gold",
+    "units": "Rs crore per year (services value added)",
+    "how": "State services NSVA allocated in proportion to sqrt(night lights x population)",
+    "source": "RBI Handbook / NSO, services NSVA, on night lights x population",
+    "key": "rbi_hbie",
+    "asof": "2023-24"
+   },
+   "science": {
+    "name": "Science",
+    "units": "points (university 10, research institute 4, college 1)",
+    "how": "OSM institutions in the hex, weighted",
+    "source": "OpenStreetMap (universities, research institutes, colleges)",
+    "key": "osm_extract",
+    "asof": "2026"
+   },
+   "culture": {
+    "name": "Culture",
+    "units": "points (World Heritage Site 25, museum 3, theatre 2, historic site 1)",
+    "how": "Heritage and cultural venues in the hex, weighted; no places of worship",
+    "source": "UNESCO WHS (Wikidata) + OpenStreetMap heritage, museums, theatres",
+    "key": "heritage_wikidata",
+    "asof": "2026"
+   },
+   "lights": {
+    "name": "Night lights",
+    "units": "nW/cm2/sr (radiance summed over the hex)",
+    "how": "VIIRS annual VNL 2024 radiance, the weight used for Production and Gold",
+    "source": "VIIRS VNL V2 2024 (EOG), via Zenodo COG",
+    "key": "viirs_vnl",
+    "asof": "2024"
+   }
+  }
+ },
+ "resources": {
+  "file": "resources.479504674f.json",
+  "count": 130,
+  "source": "DES APY; Tea, Coffee and Spices Boards; OpenStreetMap mines"
+ },
+ "sites": {
+  "file": "sites.445e021ef5.json",
+  "count": 542,
+  "source": "UNESCO WHS via Wikidata (CC0); WRI GPPD (CC BY 4.0); OpenStreetMap airports and ports (ODbL)"
+ }
+}
