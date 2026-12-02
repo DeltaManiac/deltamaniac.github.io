@@ -21,9 +21,9 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("indiaciv-theme");if(t==="survey")document.documentElement.dataset.theme=t}catch(e){}</script>
-  <script type="module" crossorigin src="./assets/main-CPjf41Tj.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/icons-DX3wUqy6.js">
+  <script>try{var t=new URLSearchParams(location.search).get("theme")||localStorage.getItem("indiaciv-theme");if(/^(survey|atlas|pixel)$/.test(t))document.documentElement.dataset.theme=t}catch(e){}</script>
+  <script type="module" crossorigin src="./assets/main-BMbI1jai.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/icons-D5ttwGJ-.js">
   <link rel="modulepreload" crossorigin href="./assets/CanvasPool-CDzImGkv.js">
   <link rel="modulepreload" crossorigin href="./assets/canvasUtils-B_yP4vfv.js">
   <link rel="modulepreload" crossorigin href="./assets/getPo2TextureFromSource-D5-LiJZy.js">
@@ -31,7 +31,7 @@
   <link rel="modulepreload" crossorigin href="./assets/localUniformBit-te8corPP.js">
   <link rel="modulepreload" crossorigin href="./assets/getTextureBatchBindGroup-DUBUVfFB.js">
   <link rel="modulepreload" crossorigin href="./assets/Graphics-DPfy1dAg.js">
-  <link rel="stylesheet" crossorigin href="./assets/icons-BQmyiUZQ.css">
+  <link rel="stylesheet" crossorigin href="./assets/icons-Bj3YgO0m.css">
 </head>
 <body>
   <div id="stage">
@@ -42,7 +42,7 @@
   <header id="topbar">
     <div class="brand"><span class="emblem" aria-hidden="true"></span><span>Bhārat</span><small>indiaciv</small></div>
     <div id="readout" class="readout"></div>
-    <div class="tb-links"><button id="btn-theme" class="tb-btn"></button><button id="btn-help" class="tb-btn" aria-label="Help">?</button><a class="tb-btn" href="about.html">About</a></div>
+    <div class="tb-links"><select id="theme-select" class="tb-btn tb-select" aria-label="Map theme" title="Map theme"></select><button id="btn-help" class="tb-btn" aria-label="Help">?</button><a class="tb-btn" href="about.html">About</a></div>
   </header>
   <div id="tooltip" class="tooltip" hidden></div>
   <aside id="detail" class="detail panel" hidden aria-label="Hex details"></aside>
@@ -67,6 +67,7 @@
     <button data-z="out" aria-label="Zoom out">−</button>
     <button data-z="home" aria-label="Show all of India">⌂</button>
   </div>
+  <div id="cartouche" hidden></div>
   <div id="loading"><div class="spinner"></div><p>Surveying the subcontinent…</p></div>
 </body>
 </html>
