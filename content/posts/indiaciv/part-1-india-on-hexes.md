@@ -27,7 +27,7 @@ because that's where the interesting decisions were.
 3. **Putting 1.46 billion people on the map**: population, the state-total invariant, cities
 4. **Economics as game yields**: food, production, gold, science and culture from real statistics
 5. **Climate, resources and roads**: IMD normals, a lapse-rate bug, OSM infrastructure
-6. **Drawing 60,000 sprites in a browser**: procedural art, culling, themes and deployment
+6. **Drawing 50,000 sprites in a browser**: procedural art, culling, themes and deployment
 
 > A note on how this was made: I built indiaciv with [Claude Code](https://claude.com/claude-code)
 > as a pair programmer, from the first `make fetch` to the last pixel theme. I set the rules (the

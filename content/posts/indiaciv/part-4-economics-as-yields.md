@@ -170,5 +170,5 @@ range to the other. That's well below the uncertainty of anything being shown. F
 ## Next: climate and resources
 
 Part 5 covers the rest: IMD's 30-year rainfall and temperature normals (and a temperature bug that
-made the Himalaya warmer than Delhi), monsoon share, where the tea, coffee, spice and mineral icons
+made the Himalaya warmer than Shimla), monsoon share, where the tea, coffee, spice and mineral icons
 come from, and how roads and railways were snapped onto the grid.
