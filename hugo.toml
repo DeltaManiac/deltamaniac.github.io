@@ -92,6 +92,15 @@ togglePreviousAndNextButtons = "true"
 
 
 customHeadHTML = '''
+ <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+ <style>.demo{margin:1.5em 0}.demo figcaption,figure figcaption{font-size:.9em;opacity:.8;margin-top:.4em}.katex-display{overflow-x:auto;overflow-y:hidden;padding:.2em 0}</style>
  <meta name="fediverse:creator" content="@DeltaManiac@hachyderm.io">
  <link rel="me" href="https://hachyderm.io/@DeltaManiac"/>
 '''
+
+# Math: passthrough \( \) and $$ $$ to the KaTeX render hook (layouts/_default/_markup/render-passthrough.html)
+[markup.goldmark.extensions.passthrough]
+enable = true
+[markup.goldmark.extensions.passthrough.delimiters]
+block = [['$$', '$$']]
+inline = [['\(', '\)']]

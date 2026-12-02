@@ -1,0 +1,7 @@
+{{- /* Embed a small interactive demo page from /static.
+       Usage: {{< demo src="/demos/indiaciv/hexgrid.html" height="420" title="Hex grid" caption="..." >}} */ -}}
+<figure class="demo">
+  <iframe src="{{ .Get "src" | relURL }}" title="{{ .Get "title" | default "Interactive demo" }}" loading="lazy"
+    style="width:100%;height:{{ .Get "height" | default "420" }}px;border:1px solid rgba(128,128,128,.35);border-radius:6px;background:#fbf8f1"></iframe>
+  {{- with .Get "caption" }}<figcaption>{{ . | markdownify }}</figcaption>{{ end }}
+</figure>

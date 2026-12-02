@@ -1,0 +1,3 @@
+{{- /* Math: \( ... \) inline and $$ ... $$ blocks, rendered to HTML + MathML at build time with KaTeX. */ -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") -}}
+{{- transform.ToMath .Inner $opts -}}

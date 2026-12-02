@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">
+<title>Anatomy of an indiaciv hex and the odd-q offset layout</title>
+<defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#7a7268"/></marker></defs>
+<rect width="860" height="400" rx="10" fill="#fbf8f1"/>
+<polygon points="335.0,215.0 275.0,111.1 155.0,111.1 95.0,215.0 155.0,318.9 275.0,318.9" fill="#e3ecd2" stroke="#2a2622" stroke-width="1.6"/>
+<line x1="335.0" y1="215.0" x2="275.0" y2="111.1" stroke="#c8452c" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<text x="327.5" y="154.0" text-anchor="middle" font-weight="700" fill="#c8452c">0 NE</text>
+<line x1="275.0" y1="111.1" x2="155.0" y2="111.1" stroke="#3f78b0" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<text x="215.0" y="89.1" text-anchor="middle" font-weight="700" fill="#3f78b0">1 N</text>
+<line x1="155.0" y1="111.1" x2="95.0" y2="215.0" stroke="#c8452c" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<text x="102.5" y="154.0" text-anchor="middle" font-weight="700" fill="#c8452c">2 NW</text>
+<line x1="95.0" y1="215.0" x2="155.0" y2="318.9" stroke="#3f78b0" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<text x="102.5" y="284.0" text-anchor="middle" font-weight="700" fill="#3f78b0">3 SW</text>
+<line x1="155.0" y1="318.9" x2="275.0" y2="318.9" stroke="#c8452c" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<text x="215.0" y="348.9" text-anchor="middle" font-weight="700" fill="#c8452c">4 S</text>
+<line x1="275.0" y1="318.9" x2="335.0" y2="215.0" stroke="#3f78b0" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+<text x="327.5" y="284.0" text-anchor="middle" font-weight="700" fill="#3f78b0">5 SE</text>
+<circle cx="335.0" cy="215.0" r="3.2" fill="#2a2622"/>
+<text x="351.0" y="219.0" text-anchor="middle" font-size="11" fill="#7a7268">c0</text>
+<circle cx="275.0" cy="111.1" r="3.2" fill="#2a2622"/>
+<text x="283.0" y="101.2" text-anchor="middle" font-size="11" fill="#7a7268">c1</text>
+<circle cx="155.0" cy="111.1" r="3.2" fill="#2a2622"/>
+<text x="147.0" y="101.2" text-anchor="middle" font-size="11" fill="#7a7268">c2</text>
+<circle cx="95.0" cy="215.0" r="3.2" fill="#2a2622"/>
+<text x="79.0" y="219.0" text-anchor="middle" font-size="11" fill="#7a7268">c3</text>
+<circle cx="155.0" cy="318.9" r="3.2" fill="#2a2622"/>
+<text x="147.0" y="336.8" text-anchor="middle" font-size="11" fill="#7a7268">c4</text>
+<circle cx="275.0" cy="318.9" r="3.2" fill="#2a2622"/>
+<text x="283.0" y="336.8" text-anchor="middle" font-size="11" fill="#7a7268">c5</text>
+<line x1="215" y1="215" x2="331.0" y2="215" stroke="#2a2622" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="275.0" y="208" text-anchor="middle" fill="#2a2622">R = 11.55 km</text>
+<line x1="185" y1="114.1" x2="185" y2="315.9" stroke="#7a7268" stroke-width="1.1" marker-start="url(#a2)" marker-end="url(#a2)"/>
+<text x="193" y="262" fill="#5a524a" font-size="12">√3·R = 20 km</text>
+<text x="193" y="278" fill="#5a524a" font-size="12">flat to flat</text>
+<circle cx="215" cy="215" r="3" fill="#c8452c"/>
+<text x="30" y="34" font-weight="700" fill="#2a2622">One hex</text>
+<text x="30" y="52" fill="#5a524a" font-size="12">edge d joins corner d and d+1</text>
+<text x="470" y="34" font-weight="700" fill="#2a2622">Offset coordinates (odd-q)</text>
+<text x="470" y="52" fill="#5a524a" font-size="12">odd columns sit half a row lower; rows grow southward</text>
+<polygon points="512.0,92.0 496.0,64.3 464.0,64.3 448.0,92.0 464.0,119.7 496.0,119.7" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="480.0" y="96.0" text-anchor="middle" font-size="11" fill="#2a2622">0,0</text>
+<polygon points="512.0,147.4 496.0,119.7 464.0,119.7 448.0,147.4 464.0,175.1 496.0,175.1" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="480.0" y="151.4" text-anchor="middle" font-size="11" fill="#2a2622">0,1</text>
+<polygon points="512.0,202.9 496.0,175.1 464.0,175.1 448.0,202.9 464.0,230.6 496.0,230.6" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="480.0" y="206.9" text-anchor="middle" font-size="11" fill="#2a2622">0,2</text>
+<polygon points="512.0,258.3 496.0,230.6 464.0,230.6 448.0,258.3 464.0,286.0 496.0,286.0" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="480.0" y="262.3" text-anchor="middle" font-size="11" fill="#2a2622">0,3</text>
+<polygon points="560.0,119.7 544.0,92.0 512.0,92.0 496.0,119.7 512.0,147.4 544.0,147.4" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="528.0" y="123.7" text-anchor="middle" font-size="11" fill="#2a2622">1,0</text>
+<polygon points="560.0,175.1 544.0,147.4 512.0,147.4 496.0,175.1 512.0,202.9 544.0,202.9" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="528.0" y="179.1" text-anchor="middle" font-size="11" fill="#2a2622">1,1</text>
+<polygon points="560.0,230.6 544.0,202.9 512.0,202.9 496.0,230.6 512.0,258.3 544.0,258.3" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="528.0" y="234.6" text-anchor="middle" font-size="11" fill="#2a2622">1,2</text>
+<polygon points="560.0,286.0 544.0,258.3 512.0,258.3 496.0,286.0 512.0,313.7 544.0,313.7" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="528.0" y="290.0" text-anchor="middle" font-size="11" fill="#2a2622">1,3</text>
+<polygon points="608.0,92.0 592.0,64.3 560.0,64.3 544.0,92.0 560.0,119.7 592.0,119.7" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="576.0" y="96.0" text-anchor="middle" font-size="11" fill="#2a2622">2,0</text>
+<polygon points="608.0,147.4 592.0,119.7 560.0,119.7 544.0,147.4 560.0,175.1 592.0,175.1" fill="#f3c2b4" stroke="#2a2622" stroke-width="1"/>
+<text x="576.0" y="151.4" text-anchor="middle" font-size="11" fill="#2a2622">2,1</text>
+<polygon points="608.0,202.9 592.0,175.1 560.0,175.1 544.0,202.9 560.0,230.6 592.0,230.6" fill="#f3c2b4" stroke="#2a2622" stroke-width="1"/>
+<text x="576.0" y="206.9" text-anchor="middle" font-size="11" fill="#2a2622">2,2</text>
+<polygon points="608.0,258.3 592.0,230.6 560.0,230.6 544.0,258.3 560.0,286.0 592.0,286.0" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="576.0" y="262.3" text-anchor="middle" font-size="11" fill="#2a2622">2,3</text>
+<polygon points="656.0,119.7 640.0,92.0 608.0,92.0 592.0,119.7 608.0,147.4 640.0,147.4" fill="#f3c2b4" stroke="#2a2622" stroke-width="1"/>
+<text x="624.0" y="123.7" text-anchor="middle" font-size="11" fill="#2a2622">3,0</text>
+<polygon points="656.0,175.1 640.0,147.4 608.0,147.4 592.0,175.1 608.0,202.9 640.0,202.9" fill="#c8452c" stroke="#2a2622" stroke-width="1"/>
+<text x="624.0" y="179.1" text-anchor="middle" font-size="11" fill="#fff">3,1</text>
+<polygon points="656.0,230.6 640.0,202.9 608.0,202.9 592.0,230.6 608.0,258.3 640.0,258.3" fill="#f3c2b4" stroke="#2a2622" stroke-width="1"/>
+<text x="624.0" y="234.6" text-anchor="middle" font-size="11" fill="#2a2622">3,2</text>
+<polygon points="656.0,286.0 640.0,258.3 608.0,258.3 592.0,286.0 608.0,313.7 640.0,313.7" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="624.0" y="290.0" text-anchor="middle" font-size="11" fill="#2a2622">3,3</text>
+<polygon points="704.0,92.0 688.0,64.3 656.0,64.3 640.0,92.0 656.0,119.7 688.0,119.7" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="672.0" y="96.0" text-anchor="middle" font-size="11" fill="#2a2622">4,0</text>
+<polygon points="704.0,147.4 688.0,119.7 656.0,119.7 640.0,147.4 656.0,175.1 688.0,175.1" fill="#f3c2b4" stroke="#2a2622" stroke-width="1"/>
+<text x="672.0" y="151.4" text-anchor="middle" font-size="11" fill="#2a2622">4,1</text>
+<polygon points="704.0,202.9 688.0,175.1 656.0,175.1 640.0,202.9 656.0,230.6 688.0,230.6" fill="#f3c2b4" stroke="#2a2622" stroke-width="1"/>
+<text x="672.0" y="206.9" text-anchor="middle" font-size="11" fill="#2a2622">4,2</text>
+<polygon points="704.0,258.3 688.0,230.6 656.0,230.6 640.0,258.3 656.0,286.0 688.0,286.0" fill="#ffffff" stroke="#2a2622" stroke-width="1"/>
+<text x="672.0" y="262.3" text-anchor="middle" font-size="11" fill="#2a2622">4,3</text>
+<polygon points="752.0,119.7 736.0,92.0 704.0,92.0 688.0,119.7 704.0,147.4 736.0,147.4" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="720.0" y="123.7" text-anchor="middle" font-size="11" fill="#2a2622">5,0</text>
+<polygon points="752.0,175.1 736.0,147.4 704.0,147.4 688.0,175.1 704.0,202.9 736.0,202.9" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="720.0" y="179.1" text-anchor="middle" font-size="11" fill="#2a2622">5,1</text>
+<polygon points="752.0,230.6 736.0,202.9 704.0,202.9 688.0,230.6 704.0,258.3 736.0,258.3" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="720.0" y="234.6" text-anchor="middle" font-size="11" fill="#2a2622">5,2</text>
+<polygon points="752.0,286.0 736.0,258.3 704.0,258.3 688.0,286.0 704.0,313.7 736.0,313.7" fill="#f6e3c8" stroke="#2a2622" stroke-width="1"/>
+<text x="720.0" y="290.0" text-anchor="middle" font-size="11" fill="#2a2622">5,3</text>
+<text x="470" y="342" fill="#2a2622" font-size="12.5">centre x = x₀ + 1.5·R·col</text>
+<text x="470" y="360" fill="#2a2622" font-size="12.5">centre y = y₀ − √3·R·(row + ½ if col is odd)</text>
+<text x="470" y="380" fill="#7a7268" font-size="11.5">red: hex (3,1) and its six neighbours</text>
+</svg>

@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 430" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13">
+  <title>indiaciv architecture: an offline Python pipeline writes flat arrays that a static PixiJS page draws</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2a2622"/>
+    </marker>
+    <style>
+      .box{fill:#ffffff;stroke:#2a2622;stroke-width:1.3}
+      .hd{font-weight:700;fill:#2a2622}
+      .tx{fill:#5a524a;font-size:11.5px}
+      .ln{stroke:#2a2622;stroke-width:1.4;fill:none;marker-end:url(#ar)}
+      .lane{font-size:11px;letter-spacing:.12em;fill:#7a7268;font-weight:700}
+    </style>
+  </defs>
+  <rect width="860" height="430" rx="10" fill="#fbf8f1"/>
+
+  <!-- lane labels -->
+  <rect x="14" y="14" width="832" height="232" rx="8" fill="#f2ede1"/>
+  <text class="lane" x="28" y="36">OFFLINE · PYTHON (uv) · make data</text>
+  <rect x="14" y="262" width="832" height="154" rx="8" fill="#e8eef0"/>
+  <text class="lane" x="28" y="284">ONLINE · STATIC SITE · NO BACKEND</text>
+
+  <!-- sources -->
+  <rect class="box" x="28" y="52" width="150" height="176" rx="6"/>
+  <text class="hd" x="40" y="74">20 public sources</text>
+  <text class="tx" x="40" y="96">Survey of India outline</text>
+  <text class="tx" x="40" y="113">Census 2011 districts</text>
+  <text class="tx" x="40" y="130">Copernicus DEM, WorldCover</text>
+  <text class="tx" x="40" y="147">GHSL population, cities</text>
+  <text class="tx" x="40" y="164">VIIRS night lights</text>
+  <text class="tx" x="40" y="181">crops, RBI state accounts</text>
+  <text class="tx" x="40" y="198">IMD climate, HydroRIVERS</text>
+  <text class="tx" x="40" y="215">OpenStreetMap, Wikidata …</text>
+
+  <!-- stages -->
+  <rect class="box" x="210" y="52" width="120" height="76" rx="6"/>
+  <text class="hd" x="222" y="74">fetch</text>
+  <text class="tx" x="222" y="94">download, cache,</text>
+  <text class="tx" x="222" y="110">sha256 → manifest</text>
+
+  <rect class="box" x="352" y="52" width="140" height="176" rx="6"/>
+  <text class="hd" x="364" y="74">grid</text>
+  <text class="tx" x="364" y="94">build 173 × 171 hexes</text>
+  <text class="tx" x="364" y="111">rasters → hex stats</text>
+  <text class="tx" x="364" y="128">admin masks</text>
+  <text class="tx" x="364" y="145">rivers on hex edges</text>
+  <text class="tx" x="364" y="162">population</text>
+  <text class="tx" x="364" y="179">yields, climate</text>
+  <text class="tx" x="364" y="196">rail &amp; roads</text>
+  <text class="tx" x="364" y="216" font-style="italic">→ data/interim/*.npy</text>
+
+  <rect class="box" x="514" y="52" width="122" height="110" rx="6"/>
+  <text class="hd" x="526" y="74">derive</text>
+  <text class="tx" x="526" y="94">terrain rule table</text>
+  <text class="tx" x="526" y="111">cities &amp; city yields</text>
+  <text class="tx" x="526" y="128">resources</text>
+
+  <rect class="box" x="658" y="52" width="172" height="92" rx="6"/>
+  <text class="hd" x="670" y="74">bundle</text>
+  <text class="tx" x="670" y="94">quantise lenses to bytes</text>
+  <text class="tx" x="670" y="111">content-hash filenames</text>
+  <text class="tx" x="670" y="128">write manifest.json</text>
+
+  <rect class="box" x="658" y="160" width="172" height="68" rx="6"/>
+  <text class="hd" x="670" y="182">validate</text>
+  <text class="tx" x="670" y="202">61 checks: totals within</text>
+  <text class="tx" x="670" y="218">2%, known places right</text>
+
+  <path class="ln" d="M178 90H208"/>
+  <path class="ln" d="M330 90H350"/>
+  <path class="ln" d="M492 90H512"/>
+  <path class="ln" d="M636 90H656"/>
+  <path class="ln" d="M744 144V158"/>
+
+  <!-- the contract -->
+  <rect x="300" y="300" width="250" height="100" rx="6" fill="#fff8e6" stroke="#c8452c" stroke-width="1.6"/>
+  <text class="hd" x="314" y="322">site/data/ (the contract)</text>
+  <text class="tx" x="314" y="342">manifest.json + 25 flat files:</text>
+  <text class="tx" x="314" y="358">terrain.u8, state.u8, lens-food.u8 …</text>
+  <text class="tx" x="314" y="374">one byte (or two) per hex</text>
+  <text class="tx" x="314" y="390">1.6 MB raw · 325 KB brotli</text>
+
+  <rect class="box" x="590" y="300" width="240" height="100" rx="6"/>
+  <text class="hd" x="602" y="322">browser</text>
+  <text class="tx" x="602" y="342">Vite + PixiJS v8 (WebGL)</text>
+  <text class="tx" x="602" y="358">textures painted in code at load</text>
+  <text class="tx" x="602" y="374">map, lenses, tooltips, themes</text>
+  <text class="tx" x="602" y="390">served by GitHub Pages</text>
+
+  <rect class="box" x="28" y="300" width="232" height="100" rx="6"/>
+  <text class="hd" x="40" y="322">provenance</text>
+  <text class="tx" x="40" y="342">data/manifest.yaml: URL, sha256,</text>
+  <text class="tx" x="40" y="358">fetch date, licence per source</text>
+  <text class="tx" x="40" y="374">shown per hex in the details</text>
+  <text class="tx" x="40" y="390">panel and on the About page</text>
+
+  <path class="ln" d="M744 228 C744 262 425 262 425 298"/>
+  <path class="ln" d="M550 350H588"/>
+  <path class="ln" d="M270 128 C270 200 144 250 144 298"/>
+</svg>
