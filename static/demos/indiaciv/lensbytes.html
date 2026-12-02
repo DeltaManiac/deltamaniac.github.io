@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>indiaciv lens encoding</title>
+<style>
+  :root { --ink: #2a2622; --muted: #7a7268; --paper: #fbf8f1; --accent: #c8452c; }
+  html, body { margin: 0; background: var(--paper); color: var(--ink); font: 13.5px/1.45 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { padding: 14px 16px; }
+  .row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  select, input[type=range] { font: inherit; }
+  input[type=range] { flex: 1 1 260px; accent-color: var(--accent); }
+  canvas { width: 100%; height: 86px; display: block; }
+  .out { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+  .card { background: #fff; border: 1px solid #e2dace; border-radius: 6px; padding: 8px 10px; }
+  .card span { display: block; color: var(--muted); font-size: 11.5px; }
+  .card b { font-size: 17px; font-variant-numeric: tabular-nums; }
+  code { font: 12px ui-monospace, Menlo, monospace; background: #f0eadc; padding: 1px 4px; border-radius: 3px; }
+  .note { color: var(--muted); font-size: 12px; margin-top: 8px; }
+  @media (max-width: 520px) { .out { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="row">
+    <label>lens <select id="lens"></select></label>
+    <span id="range" class="note" style="margin:0"></span>
+  </div>
+  <div class="row"><input id="val" type="range" min="0" max="1000" value="500" aria-label="value"></div>
+  <canvas id="bins" width="1200" height="172"></canvas>
+  <div class="out">
+    <div class="card"><span>true value</span><b id="v"></b></div>
+    <div class="card"><span>stored byte q</span><b id="q"></b></div>
+    <div class="card"><span>decoded in the browser</span><b id="d"></b></div>
+    <div class="card"><span>error</span><b id="e"></b></div>
+  </div>
+  <div class="note" id="formula"></div>
+</div>
+<script>
+const D = {"lenses":[{"id":"density","name":"Population density","min":20,"max":20000,"log":true,"units":"people per km2"},{"id":"food","name":"Food","min":200.0,"max":500000.0,"log":true,"units":"t per year (cereals, pulses, oilseeds)"},{"id":"production","name":"Production","min":2.0,"max":20000.0,"log":true,"units":"Rs crore per year (industry value added)"},{"id":"rain","name":"Rainfall","min":100,"max":6000,"log":true,"units":"mm per year"},{"id":"monsoon","name":"Monsoon share","min":20,"max":100,"log":false,"units":"% of annual rain in Jun-Sep"},{"id":"temp","name":"Temperature","min":-15,"max":30,"log":false,"units":"deg C (annual mean)"},{"id":"trees","name":"Tree cover","min":0,"max":100,"log":false,"units":"% of land"}]};
+const sel = document.getElementById("lens"), val = document.getElementById("val"), cv = document.getElementById("bins");
+sel.innerHTML = D.lenses.map((l, i) => `<option value="${i}">${l.name} (${l.log ? "log" : "linear"})</option>`).join("");
+const fmt = (x) => Math.abs(x) >= 100 ? Math.round(x).toLocaleString("en-IN") : Math.abs(x) >= 10 ? x.toFixed(1) : x.toFixed(2);
+function enc(L, v) {
+  v = Math.min(L.max, Math.max(L.min, v));
+  const t = L.log ? Math.log(v / L.min) / Math.log(L.max / L.min) : (v - L.min) / (L.max - L.min);
+  return 1 + Math.round(t * 254);
+}
+function dec(L, q) {
+  const t = (q - 1) / 254;
+  return L.log ? L.min * Math.pow(L.max / L.min, t) : L.min + t * (L.max - L.min);
+}
+function valueAt(L, s) { // slider position -> value, along the lens's own scale
+  return L.log ? L.min * Math.pow(L.max / L.min, s) : L.min + s * (L.max - L.min);
+}
+function render() {
+  const L = D.lenses[sel.value], s = val.value / 1000, v = valueAt(L, s * 0.999 + 0.0005 * Math.sin(val.value * 12.9898));
+  const q = enc(L, v), d = dec(L, q), err = (d - v) / v;
+  document.getElementById("range").textContent = `${fmt(L.min)} to ${fmt(L.max)} ${L.units}`;
+  document.getElementById("v").textContent = fmt(v);
+  document.getElementById("q").textContent = q;
+  document.getElementById("d").textContent = fmt(d);
+  document.getElementById("e").textContent = `${err >= 0 ? "+" : ""}${(err * 100).toFixed(2)}%`;
+  document.getElementById("formula").innerHTML = L.log
+    ? `log lens: <code>q = 1 + round(254 · ln(v / ${L.min}) / ln(${L.max} / ${L.min}))</code>. Every step is the same <b>ratio</b> (×${Math.pow(L.max / L.min, 1 / 254).toFixed(4)}), so the error is at most ±${((Math.pow(L.max / L.min, 0.5 / 254) - 1) * 100).toFixed(2)}% anywhere in the range.`
+    : `linear lens: <code>q = 1 + round(254 · (v − ${L.min}) / (${L.max} − ${L.min}))</code>. Every step is the same <b>amount</b> (${((L.max - L.min) / 254).toFixed(3)}), so small values get a large relative error.`;
+  // bins: 254 steps drawn on a linear axis of the value, so log lenses bunch up at the low end
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, 112);
+  const X = (x) => 10 + ((x - L.min) / (L.max - L.min)) * (W - 20);
+  ctx.strokeStyle = "#c8bfae"; ctx.lineWidth = 1;
+  for (let k = 1; k <= 255; k++) { const x = X(dec(L, k)); ctx.beginPath(); ctx.moveTo(x, 18); ctx.lineTo(x, 100); ctx.stroke(); }
+  ctx.strokeStyle = "#c8452c"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(X(d), 10); ctx.lineTo(X(d), 108); ctx.stroke();
+  ctx.fillStyle = "#2a2622"; ctx.beginPath(); ctx.arc(X(v), 59, 7, 0, 7); ctx.fill();
+  ctx.font = "22px -apple-system, Segoe UI, sans-serif"; ctx.fillStyle = "#7a7268";
+  ctx.textAlign = "left"; ctx.fillText(fmt(L.min), 10, 140);
+  ctx.textAlign = "right"; ctx.fillText(fmt(L.max), W - 10, 140);
+  ctx.textAlign = "center"; ctx.fillText("each grey line is one of the 255 values a byte can decode to (on a linear axis)", W / 2, 166);
+}
+sel.addEventListener("change", render);
+val.addEventListener("input", render);
+sel.value = D.lenses.findIndex((l) => l.id === "density");
+render();
+</script>
+</body>
+</html>
